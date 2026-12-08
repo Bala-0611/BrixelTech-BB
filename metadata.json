@@ -1,0 +1,8 @@
+{
+  "name": "Brixel Tech",
+  "description": "A luxury, futuristic website for Brixel Tech — creative technology studio and digital architects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
