@@ -41,7 +41,7 @@ const Hero: React.FC<HeroProps> = ({ onVideoReady }) => {
         playsInline
         preload="auto"
         className="absolute top-0 left-0 w-full h-full object-cover z-0 pointer-events-none will-change-transform"
-        src="public/videos/hero bg.mp4"
+        src="/videos/hero bg.mp4"
         onCanPlay={() => onVideoReady && onVideoReady()}
         onLoadedData={() => onVideoReady && onVideoReady()}
       >

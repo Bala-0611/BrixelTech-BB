@@ -28,7 +28,7 @@ const projectsData: Project[] = [
     title: 'Harshus Dental Clinic',
     description:
       'A premium, ultra-responsive digital patient portal engineered with modern aesthetics, fast loading assets, and patient scheduling integrations.',
-    imageUrl: 'public/images/DENTAL CLINIC.jpg',
+    imageUrl: '/images/DENTAL CLINIC.jpg',
     stack: ['React', 'Next.js', 'Tailwind CSS', 'Vercel'],
     duration: '7 Days',
     liveUrl: 'https://clinic-harshus.vercel.app/',
