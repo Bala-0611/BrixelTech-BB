@@ -11,7 +11,7 @@ const Logo: React.FC<LogoProps> = ({ className = '', animated = true }) => {
   if (!imgError) {
     return (
       <img
-        src="images/logo.png"
+        src="/images/logo.png"
         alt="Brixel Tech Logo"
         onError={() => setImgError(true)}
         className={`w-20 h-20 sm:w-24 sm:h-24 object-contain select-none -my-2 -mr-3 sm:-mr-4 ${
