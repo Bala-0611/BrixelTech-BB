@@ -131,7 +131,7 @@ const Footer: React.FC<FooterProps> = ({
                   <InstagramIcon />
                 </a>
                 <a 
-                  href="https://www.linkedin.com/in/brixel-tech-83855a387/" 
+                  href="https://www.linkedin.com/company/brixel-tech/home/?viewAsMember=true" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   aria-label="LinkedIn"
