@@ -13,13 +13,15 @@ import LoadingScreen from './components/LoadingScreen';
 
 export type ActivePage = 'home' | 'careers';
 
+const isCareersUrl = () =>
+  typeof window !== 'undefined' &&
+  (window.location.pathname === '/careers' || window.location.hash === '#careers');
+
 const App: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isVideoReady, setIsVideoReady] = useState(false);
   const [activePage, setActivePage] = useState<ActivePage>(() =>
-    typeof window !== 'undefined' && window.location.hash === '#careers'
-      ? 'careers'
-      : 'home'
+    isCareersUrl() ? 'careers' : 'home'
   );
 
   const handleVideoReady = useCallback(() => {
@@ -27,8 +29,8 @@ const App: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      if (window.location.hash === '#careers') {
+    const handleLocationChange = () => {
+      if (isCareersUrl()) {
         setActivePage('careers');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
@@ -36,14 +38,18 @@ const App: React.FC = () => {
       }
     };
 
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', handleLocationChange);
+    window.addEventListener('popstate', handleLocationChange);
+    return () => {
+      window.removeEventListener('hashchange', handleLocationChange);
+      window.removeEventListener('popstate', handleLocationChange);
+    };
   }, []);
 
   const navigateToCareers = useCallback(() => {
     setActivePage('careers');
-    if (window.location.hash !== '#careers') {
-      window.history.pushState(null, '', '#careers');
+    if (window.location.pathname !== '/careers') {
+      window.history.pushState(null, '', '/careers');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -60,7 +66,7 @@ const App: React.FC = () => {
     setActivePage('home');
 
     if (sectionId) {
-      window.history.pushState(null, '', `#${sectionId}`);
+      window.history.pushState(null, '', `/#${sectionId}`);
       requestAnimationFrame(() => {
         setTimeout(() => {
           const target = document.getElementById(sectionId);
@@ -70,7 +76,7 @@ const App: React.FC = () => {
         }, 40);
       });
     } else {
-      window.history.pushState(null, '', window.location.pathname || '/');
+      window.history.pushState(null, '', '/');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, []);

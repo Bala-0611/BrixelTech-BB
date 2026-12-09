@@ -89,7 +89,7 @@ const Header: React.FC<HeaderProps> = ({
             BRIXEL <span className="text-red-500">TECH</span>
           </h1>
         </a>
-        <nav className="flex items-center gap-4 md:gap-6">
+        <nav className="flex items-center gap-2 sm:gap-3 md:gap-6">
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
@@ -112,6 +112,21 @@ const Header: React.FC<HeaderProps> = ({
               );
             })}
           </div>
+          {/* Mobile Careers Shortcut */}
+          <a
+            href="#careers"
+            onClick={(e) => handleNavClick(e, 'careers')}
+            aria-current={activePage === 'careers' ? 'page' : undefined}
+            className={`md:hidden px-3 py-1.5 rounded-full text-[10px] font-bold tracking-[0.16em] whitespace-nowrap shrink-0 transition-all duration-200 border ${
+              isMenuOpen ? 'opacity-0 invisible' : 'opacity-100 visible'
+            } ${
+              activePage === 'careers'
+                ? 'text-white bg-white/10 border-red-500/40'
+                : 'text-white/80 hover:text-white bg-white/5 hover:bg-white/10 border-white/10'
+            }`}
+          >
+            CAREERS
+          </a>
           {/* Mobile menu button */}
           <button className="p-2 md:hidden text-white/80 hover:text-white focus:outline-none" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu">
             {isMenuOpen ? <CloseIcon /> : <HamburgerIcon />}
