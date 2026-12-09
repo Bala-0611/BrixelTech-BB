@@ -118,7 +118,7 @@ const Contact: React.FC = () => {
                           <InstagramIcon />
                           <span>@brixeltech</span>
                       </a>
-                      <a href="https://www.linkedin.com/in/brixel-tech-83855a387/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-white/80 hover:text-white transition-colors duration-300 group">
+                      <a href="https://www.linkedin.com/company/brixel-tech/home/?viewAsMember=true" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-white/80 hover:text-white transition-colors duration-300 group">
                           <LinkedinIcon />
                           <span>Brixel Tech</span>
                       </a>
