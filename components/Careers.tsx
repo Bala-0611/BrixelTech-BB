@@ -5,15 +5,18 @@ interface CareersProps {
   onBackHome: () => void;
 }
 
-type Department = 'All' | 'Engineering' | 'Design' | 'Growth';
+type RoleFilter = 'All' | 'Internship' | 'Full-Time';
+type InternshipDuration = '1 Month' | '2 Months' | '3 Months';
 
 interface Role {
   id: string;
   title: string;
-  department: Exclude<Department, 'All'>;
+  category: Exclude<RoleFilter, 'All'>;
+  department: string;
   location: string;
-  type: string;
-  experience: string;
+  compensation: string;
+  durationNote: string;
+  isInternship: boolean;
   summary: string;
   responsibilities: string[];
   requirements: string[];
@@ -21,118 +24,67 @@ interface Role {
 
 const openRoles: Role[] = [
   {
-    id: 'frontend-engineer',
-    title: 'Frontend Engineer',
+    id: 'full-stack-developer-internship',
+    title: 'Full Stack Developer Internship',
+    category: 'Internship',
     department: 'Engineering',
+    location: 'Remote',
+    compensation: 'Unpaid (No Stipend)',
+    durationNote: '1 / 2 / 3 Months (Flexible)',
+    isInternship: true,
+    summary:
+      'Hands-on full-stack development internship working directly on live web applications, modern React interfaces, and backend APIs. Choose a 1-month, 2-month, or 3-month duration based on your preference.',
+    responsibilities: [
+      'Build responsive frontend interfaces using React, TypeScript, and Tailwind CSS',
+      'Develop and integrate backend APIs, databases, and authentication workflows',
+      'Collaborate directly with the core engineering team on production builds',
+      'Participate in code reviews, testing, and performance optimization',
+    ],
+    requirements: [
+      'Foundational knowledge of HTML, CSS, JavaScript/TypeScript, and React or Node.js',
+      'Strong willingness to learn, ship clean code, and meet project milestones',
+      'Flexible duration commitment: 1 Month, 2 Months, or 3 Months based on your schedule',
+      'Note: This is an unpaid learning & hands-on project internship (No Stipend)',
+    ],
+  },
+  {
+    id: 'business-development-associate',
+    title: 'Business Development Associate (BDA)',
+    category: 'Full-Time',
+    department: 'Business Development',
     location: 'Remote / Hybrid',
-    type: 'Full-Time',
-    experience: '1–3 Years',
+    compensation: 'Target-Based Salary',
+    durationNote: 'Full time',
+    isInternship: false,
     summary:
-      'Build high-speed web applications, fluid motion interfaces, and clean React/TypeScript architectures for ambitious digital brands.',
+      'Full-time Business Development Associate role focused on client acquisition, outbound outreach, pitching Brixel Tech digital services, and closing business deals with a target-based salary structure.',
     responsibilities: [
-      'Architect responsive, sub-second interfaces in React, TypeScript, and Tailwind CSS',
-      'Translate editorial design systems into pixel-accurate interactive components',
-      'Optimize bundle performance, asset delivery, and compositor-only animations',
-      'Collaborate directly with founders and designers from concept to launch',
+      'Identify, prospect, and reach out to potential business clients across target industries',
+      'Pitch Brixel Tech web development, branding, and digital solutions clearly to decision-makers',
+      'Manage client conversations from initial discovery through proposal and deal closing',
+      'Consistently achieve monthly sales and revenue targets',
     ],
     requirements: [
-      'Strong command of React, TypeScript, modern CSS, and browser rendering performance',
-      'Sharp eye for typography, spacing, and interaction detail',
-      'Portfolio or live links to production websites you built',
-    ],
-  },
-  {
-    id: 'fullstack-developer',
-    title: 'Full-Stack Developer',
-    department: 'Engineering',
-    location: 'Remote / Hybrid',
-    type: 'Full-Time',
-    experience: '2–4 Years',
-    summary:
-      'Engineer end-to-end web platforms, resilient APIs, and scalable cloud deployments powering client business systems.',
-    responsibilities: [
-      'Design and ship reliable backend APIs, database schemas, and authentication flows',
-      'Build cohesive frontend dashboards and high-conversion web experiences',
-      'Maintain clean code standards, automated deployments, and uptime reliability',
-    ],
-    requirements: [
-      'Production experience with Node.js, TypeScript, React/Next.js, and SQL or NoSQL databases',
-      'Comfort owning features independently from technical scoping to deployment',
-      'Clear written communication and pragmatic engineering judgment',
-    ],
-  },
-  {
-    id: 'ui-ux-brand-designer',
-    title: 'UI/UX & Brand Designer',
-    department: 'Design',
-    location: 'Remote',
-    type: 'Full-Time / Contract',
-    experience: '1–3 Years',
-    summary:
-      'Shape minimalist visual identities, high-converting web layouts, and cohesive design systems for modern companies.',
-    responsibilities: [
-      'Lead visual direction and interface design in Figma for web platforms and brand refreshes',
-      'Establish clean typographic hierarchies, grid systems, and reusable component libraries',
-      'Work closely with engineers during implementation to preserve craft and visual precision',
-    ],
-    requirements: [
-      'Demonstrated portfolio of clean, modern web interfaces and brand identity work',
-      'Mastery of Figma, layout geometry, color restraint, and responsive design',
-      'Ability to explain design decisions clearly around user goals',
-    ],
-  },
-  {
-    id: 'motion-video-editor',
-    title: 'Motion & Visual Editor',
-    department: 'Design',
-    location: 'Remote',
-    type: 'Contract / Project-Based',
-    experience: '1+ Years',
-    summary:
-      'Craft crisp brand reels, web hero sequences, and kinetic product storytelling tailored for high-impact digital launches.',
-    responsibilities: [
-      'Produce short-form visual narratives, hero loops, and motion assets for web and social',
-      'Align pacing, typography, and sound design with each client brand identity',
-      'Deliver web-optimized video and motion exports for fast streaming performance',
-    ],
-    requirements: [
-      'Proficiency in After Effects, Premiere Pro, or DaVinci Resolve',
-      'Strong sense of modern minimalist pacing, framing, and clean motion curves',
-      'Showreel featuring commercial, tech, or brand-focused edits',
-    ],
-  },
-  {
-    id: 'growth-client-strategist',
-    title: 'Growth & Client Strategist',
-    department: 'Growth',
-    location: 'Remote',
-    type: 'Full-Time',
-    experience: '1–3 Years',
-    summary:
-      'Partner with prospective clients, scope digital engagements, and expand Brixel Tech’s presence across high-growth sectors.',
-    responsibilities: [
-      'Identify and nurture client partnerships for web design, development, and creative studio engagements',
-      'Translate business goals into clear project proposals and structured timelines',
-      'Coordinate smoothly between clients and the Brixel delivery team',
-    ],
-    requirements: [
-      'Strong communication, discovery, and proposal-writing skills',
-      'Understanding of web development, branding, and digital business needs',
-      'Self-driven mindset with consistent follow-through',
+      'Strong verbal and written communication, persuasion, and client relationship skills',
+      'Self-motivated, target-driven mindset with consistent follow-through',
+      'Basic understanding of websites, branding, and digital services for businesses',
+      'Compensation is structured as a target-based salary linked to closed business',
     ],
   },
 ];
 
-const departments: Department[] = ['All', 'Engineering', 'Design', 'Growth'];
+const filterOptions: RoleFilter[] = ['All', 'Internship', 'Full-Time'];
+const durationOptions: InternshipDuration[] = ['1 Month', '2 Months', '3 Months'];
 
 const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
-  const [selectedDept, setSelectedDept] = useState<Department>('All');
+  const [selectedFilter, setSelectedFilter] = useState<RoleFilter>('All');
   const [expandedRoleId, setExpandedRoleId] = useState<string | null>(null);
 
   // Application form state
   const [applicantName, setApplicantName] = useState('');
   const [applicantEmail, setApplicantEmail] = useState('');
   const [selectedRole, setSelectedRole] = useState<string>(openRoles[0].title);
+  const [preferredDuration, setPreferredDuration] = useState<InternshipDuration>('1 Month');
   const [portfolioUrl, setPortfolioUrl] = useState('');
   const [coverNote, setCoverNote] = useState('');
   const [formError, setFormError] = useState('');
@@ -141,17 +93,22 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
 
   const applyRef = useRef<HTMLDivElement>(null);
 
+  const isInternshipSelected = selectedRole === openRoles[0].title;
+
   const filteredRoles =
-    selectedDept === 'All'
+    selectedFilter === 'All'
       ? openRoles
-      : openRoles.filter((role) => role.department === selectedDept);
+      : openRoles.filter((role) => role.category === selectedFilter);
 
   const handleToggleRole = (id: string) => {
     setExpandedRoleId((prev) => (prev === id ? null : id));
   };
 
-  const handleApplyClick = (roleTitle: string) => {
+  const handleApplyClick = (roleTitle: string, duration?: InternshipDuration) => {
     setSelectedRole(roleTitle);
+    if (duration) {
+      setPreferredDuration(duration);
+    }
     setSubmitted(false);
     setFormError('');
     applyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -170,8 +127,8 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
     const trimmedPortfolio = portfolioUrl.trim();
     const trimmedNote = coverNote.trim();
 
-    if (!trimmedName || !trimmedEmail || !trimmedPortfolio) {
-      setFormError('Please fill in your name, email address, and portfolio or profile link.');
+    if (!trimmedName || !trimmedEmail) {
+      setFormError('Please fill in your full name and email address.');
       return;
     }
 
@@ -183,20 +140,29 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
 
     setFormError('');
 
-    const subject = `Career Application: ${selectedRole} — ${trimmedName}`;
-    const body = [
+    const subject = isInternshipSelected
+      ? `Internship Application: ${selectedRole} (${preferredDuration}) — ${trimmedName}`
+      : `Job Application: ${selectedRole} — ${trimmedName}`;
+
+    const bodyLines = [
       `Position: ${selectedRole}`,
+      ...(isInternshipSelected
+        ? [
+            `Preferred Duration: ${preferredDuration}`,
+            `Stipend Acknowledgement: Unpaid (No Stipend)`,
+          ]
+        : [`Compensation Model: Target-Based Salary`]),
       `Full Name: ${trimmedName}`,
       `Email: ${trimmedEmail}`,
-      `Portfolio / Profile: ${trimmedPortfolio}`,
+      `LinkedIn / GitHub / Portfolio: ${trimmedPortfolio || 'N/A'}`,
       '',
       'About Me / Note:',
       trimmedNote || 'N/A',
-    ].join('\n');
+    ];
 
     window.location.href = `mailto:brixeltech@gmail.com?subject=${encodeURIComponent(
       subject
-    )}&body=${encodeURIComponent(body)}`;
+    )}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
     setSubmitted(true);
   };
 
@@ -226,32 +192,32 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
                 Open Positions
               </h1>
               <p className="text-sm text-white/60 mt-2">
-                {filteredRoles.length} {filteredRoles.length === 1 ? 'role' : 'roles'} currently accepting applications
+                {filteredRoles.length} {filteredRoles.length === 1 ? 'position' : 'positions'} currently accepting applications
               </p>
             </div>
 
-            {/* Interactive Department Filter */}
+            {/* Interactive Role Filter */}
             <div
               role="tablist"
-              aria-label="Filter roles by department"
-              className="inline-flex items-center gap-1 p-1 bg-black/40 backdrop-blur-md border border-white/10 rounded-lg self-start md:self-auto"
+              aria-label="Filter positions"
+              className="inline-flex max-w-full items-center gap-1 p-1 bg-black/40 backdrop-blur-md border border-white/10 rounded-lg self-start md:self-auto"
             >
-              {departments.map((dept) => {
-                const isActive = selectedDept === dept;
+              {filterOptions.map((option) => {
+                const isActive = selectedFilter === option;
                 return (
                   <button
-                    key={dept}
+                    key={option}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    onClick={() => setSelectedDept(dept)}
+                    onClick={() => setSelectedFilter(option)}
                     className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors duration-200 whitespace-nowrap shrink-0 ${
                       isActive
                         ? 'bg-white text-black'
                         : 'text-white/70 hover:text-white'
                     }`}
                   >
-                    {dept === 'All' ? 'All Roles' : dept}
+                    {option === 'All' ? 'All Roles' : option}
                   </button>
                 );
               })}
@@ -274,14 +240,14 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
                       <h3 className="text-xl font-bold text-white group-hover:text-red-400 transition-colors duration-200">
                         {role.title}
                       </h3>
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-white/55 mt-1.5">
-                        <span>{role.department}</span>
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-white/60 mt-1.5">
+                        <span className="text-red-400 font-medium">{role.category}</span>
                         <span aria-hidden="true">·</span>
                         <span>{role.location}</span>
                         <span aria-hidden="true">·</span>
-                        <span>{role.type}</span>
+                        <span>{role.durationNote}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{role.experience}</span>
+                        <span className="text-white/85 font-medium">{role.compensation}</span>
                       </div>
                     </div>
 
@@ -301,6 +267,34 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
                         <p className="text-[15px] text-white/75 leading-relaxed">
                           {role.summary}
                         </p>
+
+                        {/* Duration Selector inside Internship Role Details */}
+                        {role.isInternship && (
+                          <div className="space-y-2.5">
+                            <h4 className="text-xs font-semibold tracking-wider uppercase text-white/50">
+                              Select Preferred Duration
+                            </h4>
+                            <div className="inline-flex flex-wrap items-center gap-1.5 p-1 bg-black/40 border border-white/10 rounded-lg">
+                              {durationOptions.map((duration) => {
+                                const isSelected = preferredDuration === duration;
+                                return (
+                                  <button
+                                    key={duration}
+                                    type="button"
+                                    onClick={() => setPreferredDuration(duration)}
+                                    className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                                      isSelected
+                                        ? 'bg-white text-black'
+                                        : 'text-white/70 hover:text-white'
+                                    }`}
+                                  >
+                                    {duration}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                           <div>
@@ -334,12 +328,30 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
                       </div>
 
                       <div className="lg:col-span-4 flex flex-col justify-between lg:items-end gap-4">
+                        <div className="lg:text-right space-y-1">
+                          <p className="text-xs uppercase tracking-wider text-white/45">
+                            Compensation
+                          </p>
+                          <p className="text-sm font-semibold text-white">
+                            {role.compensation}
+                          </p>
+                        </div>
+
                         <button
                           type="button"
-                          onClick={() => handleApplyClick(role.title)}
+                          onClick={() =>
+                            handleApplyClick(
+                              role.title,
+                              role.isInternship ? preferredDuration : undefined
+                            )
+                          }
                           className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-red-600 hover:bg-red-500 text-white text-xs font-bold tracking-[0.14em] uppercase rounded-md transition-colors duration-200 w-full sm:w-auto whitespace-nowrap shrink-0"
                         >
-                          <span>Apply for this Role</span>
+                          <span>
+                            {role.isInternship
+                              ? `Apply (${preferredDuration})`
+                              : 'Apply for this Role'}
+                          </span>
                           <ArrowUpRight className="w-4 h-4" />
                         </button>
                       </div>
@@ -361,7 +373,7 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
                   Submit Your Application
                 </h2>
                 <p className="text-[15px] text-white/65 leading-relaxed mt-4">
-                  Do not see your exact title listed? Select <strong className="text-white font-semibold">General Application</strong> and share your best work. We review every submission directly—no automated resume filters.
+                  Choose your position below and submit your details directly. For the Full Stack Developer Internship, select your preferred 1, 2, or 3-month duration.
                 </p>
               </div>
 
@@ -392,7 +404,7 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
                   </button>
                 </div>
                 <p className="text-xs text-white/55 leading-relaxed">
-                  You can also share your work with us on{' '}
+                  You can also connect with us on{' '}
                   <a
                     href="https://www.instagram.com/brixeltech/"
                     target="_blank"
@@ -428,7 +440,12 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
                       Thank you, {applicantName}.
                     </h3>
                     <p className="text-sm text-white/70 leading-relaxed max-w-lg">
-                      Your application for <span className="text-white font-medium">{selectedRole}</span> has been prepared for{' '}
+                      Your application for{' '}
+                      <span className="text-white font-medium">
+                        {selectedRole}
+                        {isInternshipSelected ? ` (${preferredDuration})` : ''}
+                      </span>{' '}
+                      has been prepared for{' '}
                       <span className="font-mono text-white">brixeltech@gmail.com</span>. Hit send in your email app (and feel free to attach your resume PDF).
                     </p>
                     <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -478,7 +495,7 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
                           type="text"
                           value={applicantName}
                           onChange={(e) => setApplicantName(e.target.value)}
-                          placeholder="Alex Morgan"
+                          placeholder="Your Full Name"
                           required
                           className="w-full bg-black/50 border border-white/15 rounded-md py-3 px-4 text-sm text-white placeholder-white/35 focus:border-white/50 focus:outline-none transition-colors"
                         />
@@ -496,7 +513,7 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
                           type="email"
                           value={applicantEmail}
                           onChange={(e) => setApplicantEmail(e.target.value)}
-                          placeholder="alex@domain.com"
+                          placeholder="you@domain.com"
                           required
                           className="w-full bg-black/50 border border-white/15 rounded-md py-3 px-4 text-sm text-white placeholder-white/35 focus:border-white/50 focus:outline-none transition-colors"
                         />
@@ -522,9 +539,6 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
                               {r.title}
                             </option>
                           ))}
-                          <option value="General Application" className="bg-[#0a0a0c] text-white">
-                            General Application
-                          </option>
                         </select>
                       </div>
 
@@ -533,7 +547,7 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
                           htmlFor="career-portfolio"
                           className="block text-xs font-medium text-white/75 mb-2"
                         >
-                          Portfolio, GitHub, or LinkedIn URL
+                          LinkedIn, GitHub, or Portfolio URL
                         </label>
                         <input
                           id="career-portfolio"
@@ -541,11 +555,38 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
                           value={portfolioUrl}
                           onChange={(e) => setPortfolioUrl(e.target.value)}
                           placeholder="https://github.com/username"
-                          required
                           className="w-full bg-black/50 border border-white/15 rounded-md py-3 px-4 text-sm text-white placeholder-white/35 focus:border-white/50 focus:outline-none transition-colors"
                         />
                       </div>
                     </div>
+
+                    {/* Preferred Duration selector shown for Internship */}
+                    {isInternshipSelected && (
+                      <div>
+                        <span className="block text-xs font-medium text-white/75 mb-2">
+                          Preferred Internship Duration (Unpaid / No Stipend)
+                        </span>
+                        <div className="grid grid-cols-3 gap-2">
+                          {durationOptions.map((duration) => {
+                            const isSelected = preferredDuration === duration;
+                            return (
+                              <button
+                                key={duration}
+                                type="button"
+                                onClick={() => setPreferredDuration(duration)}
+                                className={`py-2.5 px-3 text-xs font-semibold rounded-md border transition-colors duration-200 whitespace-nowrap ${
+                                  isSelected
+                                    ? 'bg-white text-black border-white'
+                                    : 'bg-black/40 text-white/75 border-white/15 hover:border-white/35 hover:text-white'
+                                }`}
+                              >
+                                {duration}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
 
                     <div>
                       <label
@@ -559,7 +600,11 @@ const Careers: React.FC<CareersProps> = ({ onBackHome }) => {
                         rows={4}
                         value={coverNote}
                         onChange={(e) => setCoverNote(e.target.value)}
-                        placeholder="Share a quick note about what you build best and links to projects you are proud of..."
+                        placeholder={
+                          isInternshipSelected
+                            ? 'Tell us about your skills, tech stack, and what you want to build during the internship...'
+                            : 'Tell us about your sales or client outreach experience and why you want to join as a BDA...'
+                        }
                         className="w-full bg-black/50 border border-white/15 rounded-md py-3 px-4 text-sm text-white placeholder-white/35 focus:border-white/50 focus:outline-none transition-colors"
                       />
                     </div>
