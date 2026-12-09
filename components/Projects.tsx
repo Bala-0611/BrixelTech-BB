@@ -28,7 +28,7 @@ const projectsData: Project[] = [
     title: 'Harshus Dental Clinic',
     description:
       'A premium, ultra-responsive digital patient portal engineered with modern aesthetics, fast loading assets, and patient scheduling integrations.',
-    imageUrl: '/images/DENTAL CLINIC.jpg',
+    imageUrl: '/images/project-harshus.jpg',
     stack: ['React', 'Next.js', 'Tailwind CSS', 'Vercel'],
     duration: '7 Days',
     liveUrl: 'https://clinic-harshus.vercel.app/',
@@ -39,7 +39,7 @@ const projectsData: Project[] = [
     title: 'Dr Divya Dental Care',
     description:
       'An advanced dental service platform featuring polished visual treatments, direct-action contact pipelines, and an interactive care catalog.',
-    imageUrl: 'public/images/DENTAL CLINIC.jpg',
+    imageUrl: '/images/project-dr-divya.jpg',
     stack: ['React', 'Vite', 'Tailwind CSS', 'Mobile First Design'],
     duration: '5 Days',
     liveUrl: 'https://drdivyadentalcare.in',
@@ -95,7 +95,7 @@ const Projects: React.FC = () => {
           <div
             role="tablist"
             aria-label="Project categories"
-            className="mt-8 inline-flex items-center gap-1 p-1 bg-black/50 backdrop-blur-md border border-white/10 rounded-full"
+            className="mt-8 inline-flex max-w-full items-center justify-center gap-0.5 sm:gap-1 p-1 bg-black/50 backdrop-blur-md border border-white/10 rounded-full"
           >
             {tabs.map((tab) => {
               const isActive = activeTab === tab.key;
@@ -106,7 +106,7 @@ const Projects: React.FC = () => {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(tab.key)}
-                  className={`px-5 py-2 rounded-full text-[11px] font-bold tracking-[0.14em] uppercase transition-all duration-200 whitespace-nowrap shrink-0 ${
+                  className={`px-3 sm:px-5 py-2 rounded-full text-[9px] sm:text-[11px] font-bold tracking-[0.06em] sm:tracking-[0.14em] uppercase transition-all duration-200 whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'bg-white text-black shadow-md'
                       : 'text-white/65 hover:text-white'
